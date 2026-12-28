@@ -26,7 +26,7 @@ export const portfolio = {
 
   email: "saurabh.tiwari.techdev@gmail.com",
 
-  phone: "+91 7985726824",
+  phone: "",
 
   location: "Kanpur, Uttar Pradesh, India",
 
@@ -680,7 +680,7 @@ export const portfolio = {
 
       location: "Kanpur, Uttar Pradesh",
 
-      image: "/images/college.jpg",
+      image: "",
 
       cgpa: "7.85",
 
