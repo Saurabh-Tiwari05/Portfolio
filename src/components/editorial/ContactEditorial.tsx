@@ -18,7 +18,7 @@ import {
   FaCopy,
   FaPaperPlane,
 } from "react-icons/fa";
-
+import { PrivacyNotice } from "@/components/PrivacyNotice";
 import { SiLeetcode, SiHackerrank } from "react-icons/si";
 
 // =====================================================
@@ -1863,8 +1863,9 @@ export function ContactEditorial() {
           </div>
           {/* Persistent public visitor counter */}
 
-          <div className="mt-6 flex justify-center">
+          <div className="mt-6 flex flex-col items-center gap-2">
             <VisitorCounter />
+            <PrivacyNotice />
           </div>
         </footer>
       </div>
