@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- ======================================
+         RESPONSIVE DESIGN
+         ====================================== -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ======================================
+         PRIMARY SEO
+         ====================================== -->
+
+    <title>Saurabh Tiwari | AI/ML &amp; Full-Stack Developer</title>
+
+    <meta
+      name="description"
+      content="Portfolio of Saurabh Tiwari, Computer Science undergraduate at PSIT Kanpur, focused on Artificial Intelligence, Machine Learning, LLM applications, RAG systems and Full-Stack Development."
+    />
+
+    <meta name="author" content="Saurabh Tiwari" />
+
+    <meta name="robots" content="index, follow" />
+
+    <meta name="theme-color" content="#602C50" />
+
+    <!-- ======================================
+         EARLY THEME INITIALIZATION
+         ====================================== -->
+
+    <script>
+      (function () {
+        var theme = "plum";
+
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+
+          if (saved === "plum" || saved === "dark" || saved === "sage") {
+            theme = saved;
+          }
+        } catch (error) {
+          // Continue using the default theme.
+        }
+
+        document.documentElement.dataset.theme = theme;
+
+        var colors = {
+          plum: "#602C50",
+          dark: "#17181D",
+          sage: "#A8C38B",
+        };
+
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        if (themeMeta) {
+          themeMeta.setAttribute("content", colors[theme]);
+        }
+      })();
+    </script>
+
+    <!-- ======================================
+         WEBSITE ICON
+         ====================================== -->
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- ======================================
+         OPEN GRAPH METADATA
+         ====================================== -->
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:site_name" content="Saurabh Tiwari — Portfolio" />
+
+    <meta
+      property="og:title"
+      content="Saurabh Tiwari | AI/ML &amp; Full-Stack Developer"
+    />
+
+    <meta
+      property="og:description"
+      content="Explore my projects in machine learning, explainable AI, LLM applications, RAG and full-stack software engineering. Smart India Hackathon 2026 Finalist."
+    />
+
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- ======================================
+         TWITTER / X METADATA
+         ====================================== -->
+
+    <meta name="twitter:card" content="summary" />
+
+    <meta
+      name="twitter:title"
+      content="Saurabh Tiwari | AI/ML &amp; Full-Stack Developer"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Computer Science undergraduate building intelligent systems for real-world problems."
+    />
+
+    <!-- ======================================
+         WEB APP MANIFEST
+         ====================================== -->
+
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- ======================================
+         FONT CONNECTION OPTIMIZATION
+         ====================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- ======================================
+         NON-RENDER-BLOCKING FONT STYLESHEET
+
+         Fallback fonts are available immediately.
+         Custom typography loads asynchronously.
+         ====================================== -->
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Sacramento&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      media="print"
+      onload="
+        this.onload = null;
+        this.media = 'all';
+      "
+    />
+
+    <!-- Font fallback for disabled JavaScript -->
+
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Sacramento&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+      />
+    </noscript>
+
+    <!-- ======================================
+         STRUCTURED PERSONAL PROFILE DATA
+         ====================================== -->
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Saurabh Tiwari",
+        "jobTitle": "AI/ML and Full-Stack Developer",
+        "description": "Computer Science undergraduate focused on Artificial Intelligence, Machine Learning, LLM applications and Full-Stack Development.",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Pranveer Singh Institute of Technology"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kanpur",
+          "addressRegion": "Uttar Pradesh",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/Saurabh-Tiwari05",
+          "https://www.linkedin.com/in/saurabh-tiwari05/",
+          "https://leetcode.com/u/SaurabhTiwari_01/",
+          "https://www.hackerrank.com/profile/saurabhtiwari_01"
+        ],
+        "knowsAbout": [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Deep Learning",
+          "Explainable AI",
+          "Large Language Models",
+          "Retrieval Augmented Generation",
+          "Full-Stack Development",
+          "Software Engineering",
+          "Data Structures and Algorithms"
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <noscript>
+      Please enable JavaScript to explore Saurabh Tiwari's portfolio.
+    </noscript>
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

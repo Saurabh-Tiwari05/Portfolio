@@ -1,0 +1,990 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   PORTFOLIO DESIGN SYSTEM
+
+   01 — Royal Plum
+   02 — Obsidian
+   03 — Botanical Sage
+
+   Centralized theme tokens, responsive layouts,
+   accessibility and animation styles.
+   ===================================================== */
+
+/* =====================================================
+   01 — ROYAL PLUM
+   DEFAULT THEME
+   ===================================================== */
+
+:root,
+:root[data-theme="plum"] {
+  color-scheme: light;
+
+  /* Light surfaces */
+
+  --bg-light-rgb: 250 247 242;
+  --bg-card-rgb: 255 252 248;
+  --panel-light-rgb: 237 226 210;
+
+  /* Dark surfaces */
+
+  --bg-dark-rgb: 33 21 34;
+  --bg-dark-card-rgb: 44 27 45;
+  --panel-dark-rgb: 56 36 58;
+
+  /* Light surface typography */
+
+  --text-dark-rgb: 33 21 34;
+  --text-muted-rgb: 113 99 110;
+
+  /* Accessible panel typography */
+
+  --text-panel-muted-rgb: 88 76 86;
+
+  /* Dark surface typography */
+
+  --text-light-rgb: 250 247 242;
+  --text-light-muted-rgb: 237 226 210;
+  --text-light-dim-rgb: 182 164 179;
+
+  /* Brand accents */
+
+  --accent-rgb: 197 164 109;
+  --accent-hover-rgb: 164 133 79;
+  --plum-rgb: 96 44 80;
+
+  /* Semantic colors */
+
+  --accent-ink-rgb: 33 21 34;
+
+  --primary-button-rgb: 33 21 34;
+  --primary-button-ink-rgb: 250 247 242;
+  --primary-hover-rgb: 96 44 80;
+
+  --accent-text-rgb: 117 85 38;
+
+  --near-black: #171217;
+}
+
+/* =====================================================
+   02 — OBSIDIAN
+   DARK ENGINEERING THEME
+   ===================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Light surface aliases for dark mode */
+
+  --bg-light-rgb: 12 13 16;
+  --bg-card-rgb: 30 33 41;
+  --panel-light-rgb: 20 22 28;
+
+  /* Dark surfaces */
+
+  --bg-dark-rgb: 16 17 22;
+  --bg-dark-card-rgb: 30 33 41;
+  --panel-dark-rgb: 35 37 46;
+
+  /* Primary typography */
+
+  --text-dark-rgb: 240 241 245;
+  --text-muted-rgb: 163 168 181;
+
+  /* Accessible panel typography */
+
+  --text-panel-muted-rgb: 187 192 205;
+
+  /* Secondary typography */
+
+  --text-light-rgb: 240 241 245;
+  --text-light-muted-rgb: 207 210 220;
+  --text-light-dim-rgb: 163 168 181;
+
+  /* Brand accents */
+
+  --accent-rgb: 180 160 229;
+  --accent-hover-rgb: 199 181 245;
+  --plum-rgb: 180 160 229;
+
+  /* Semantic colors */
+
+  --accent-ink-rgb: 12 13 16;
+
+  --primary-button-rgb: 180 160 229;
+  --primary-button-ink-rgb: 12 13 16;
+  --primary-hover-rgb: 199 181 245;
+
+  --accent-text-rgb: 180 160 229;
+
+  --near-black: #08090b;
+}
+
+/* =====================================================
+   03 — BOTANICAL SAGE
+   NATURAL EDITORIAL THEME
+   ===================================================== */
+
+:root[data-theme="sage"] {
+  color-scheme: light;
+
+  /* Light surfaces */
+
+  --bg-light-rgb: 245 246 239;
+  --bg-card-rgb: 252 253 248;
+  --panel-light-rgb: 228 234 217;
+
+  /* Dark surfaces */
+
+  --bg-dark-rgb: 36 56 44;
+  --bg-dark-card-rgb: 44 65 51;
+  --panel-dark-rgb: 52 75 59;
+
+  /* Light surface typography */
+
+  --text-dark-rgb: 36 56 44;
+  --text-muted-rgb: 89 102 86;
+
+  /* Accessible panel typography */
+
+  --text-panel-muted-rgb: 65 82 62;
+
+  /* Dark surface typography */
+
+  --text-light-rgb: 245 246 239;
+  --text-light-muted-rgb: 218 231 204;
+  --text-light-dim-rgb: 174 185 163;
+
+  /* Brand accents */
+
+  --accent-rgb: 168 195 139;
+  --accent-hover-rgb: 137 165 112;
+  --plum-rgb: 70 99 61;
+
+  /* Semantic colors */
+
+  --accent-ink-rgb: 36 56 44;
+
+  --primary-button-rgb: 36 56 44;
+  --primary-button-ink-rgb: 245 246 239;
+  --primary-hover-rgb: 70 99 61;
+
+  --accent-text-rgb: 70 99 61;
+
+  --near-black: #17251c;
+}
+
+/* =====================================================
+   CENTRALIZED SEMANTIC VARIABLES
+
+   Existing component variable names are preserved.
+   ===================================================== */
+
+:root {
+  /* Light surfaces */
+
+  --bg-light: rgb(var(--bg-light-rgb));
+  --bg-card: rgb(var(--bg-card-rgb));
+  --bg-light-card: rgb(var(--bg-card-rgb));
+
+  --bg-champagne: rgb(var(--panel-light-rgb));
+  --panel-light: rgb(var(--panel-light-rgb));
+
+  /* Dark surfaces */
+
+  --bg-dark: rgb(var(--bg-dark-rgb));
+  --bg-dark-card: rgb(var(--bg-dark-card-rgb));
+  --panel-dark: rgb(var(--panel-dark-rgb));
+
+  /* Primary typography */
+
+  --text-dark: rgb(var(--text-dark-rgb));
+
+  --text-muted: rgb(var(--text-muted-rgb));
+  --text-dark-muted: rgb(var(--text-muted-rgb));
+
+  /* Accessible text on tinted panels */
+
+  --text-panel-muted: rgb(var(--text-panel-muted-rgb));
+
+  /* Secondary typography */
+
+  --text-light: rgb(var(--text-light-rgb));
+
+  --text-light-muted: rgb(var(--text-light-muted-rgb));
+
+  --text-light-dim: rgb(var(--text-light-dim-rgb));
+
+  /* Accent colors */
+
+  --accent: rgb(var(--accent-rgb));
+
+  --accent-hover: rgb(var(--accent-hover-rgb));
+
+  --accent-soft: rgb(var(--accent-rgb) / 0.1);
+
+  --accent-soft-strong: rgb(var(--accent-rgb) / 0.2);
+
+  --accent-burgundy: rgb(var(--plum-rgb));
+
+  --accent-burgundy-soft: rgb(var(--plum-rgb) / 0.1);
+
+  --accent-burgundy-border: rgb(var(--plum-rgb) / 0.25);
+
+  --accent-gold: var(--accent);
+
+  --plum: var(--accent-burgundy);
+
+  /* Accessible accent typography */
+
+  --accent-text: rgb(var(--accent-text-rgb));
+
+  --accent-ink: rgb(var(--accent-ink-rgb));
+
+  /* Primary button colors */
+
+  --primary-button: rgb(var(--primary-button-rgb));
+
+  --primary-button-ink: rgb(var(--primary-button-ink-rgb));
+
+  --primary-hover: rgb(var(--primary-hover-rgb));
+
+  /* Light borders */
+
+  --border-light: rgb(var(--plum-rgb) / 0.14);
+
+  --border-light-strong: rgb(var(--plum-rgb) / 0.25);
+
+  /* Dark borders */
+
+  --border-dark: rgb(var(--accent-rgb) / 0.14);
+
+  --border-dark-strong: rgb(var(--accent-rgb) / 0.28);
+
+  /* Legacy variable compatibility */
+
+  --warm-gray: var(--text-dark-muted);
+
+  --forest: var(--bg-dark);
+
+  --forest-surface: var(--panel-dark);
+
+  --champagne: var(--bg-champagne);
+
+  --ivory: var(--bg-light);
+
+  /* Theme-aware gradients */
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--bg-dark),
+    var(--panel-dark),
+    var(--accent-burgundy)
+  );
+
+  --gradient-accent: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--text-light-muted)
+  );
+
+  /* Typography */
+
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --font-script: "Sacramento", cursive;
+
+  --font-mono: "Space Mono", monospace;
+
+  /* Fixed navbar anchor offset */
+
+  --navigation-offset: 104px;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN TOKENS
+   ===================================================== */
+
+@media (max-width: 639px) {
+  :root {
+    --navigation-offset: 88px;
+  }
+}
+
+/* =====================================================
+   BASE STYLES
+   ===================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+
+    font-size: 16px;
+
+    -webkit-text-size-adjust: 100%;
+
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply antialiased overflow-x-hidden;
+
+    margin: 0;
+
+    min-width: 0;
+
+    background-color: var(--bg-light);
+
+    color: var(--text-dark);
+
+    font-family: var(--font-sans);
+
+    line-height: 1.6;
+  }
+
+  #root {
+    min-height: 100vh;
+
+    min-height: 100dvh;
+  }
+
+  /* Native link behavior */
+
+  a {
+    color: inherit;
+
+    text-decoration: none;
+  }
+
+  /* Consistent form typography */
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  /* Responsive media */
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  /* Theme-aware text selection */
+
+  ::selection {
+    background: var(--accent);
+
+    color: var(--accent-ink);
+  }
+
+  /* Native scrollbar */
+
+  ::-webkit-scrollbar {
+    width: 6px;
+
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-light);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+
+    border-radius: 999px;
+  }
+
+  /* Keyboard accessibility */
+
+  :where(
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid var(--accent-text);
+
+    outline-offset: 4px;
+  }
+}
+
+/* =====================================================
+   LENIS SMOOTH SCROLLING
+   ===================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+/* Independently scrollable containers */
+
+[data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* =====================================================
+   RESPONSIVE SECTION NAVIGATION
+   ===================================================== */
+
+main section[id],
+#hero,
+#projects,
+#process,
+#education,
+#hackathons,
+#certifications,
+#contact {
+  scroll-margin-top: var(--navigation-offset);
+}
+
+/* =====================================================
+   COMPONENT STYLES
+   ===================================================== */
+
+@layer components {
+  /* Editorial display typography */
+
+  .heading-display {
+    font-family: var(--font-serif);
+  }
+
+  /* Content remains visible without animation setup. */
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+  }
+
+  /* Accessible secondary text for tinted surfaces */
+
+  .panel-caption {
+    color: var(--text-panel-muted);
+  }
+
+  /* Hidden scrollbars where intentionally required */
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =====================================================
+   HERO BIOGRAPHY
+   ===================================================== */
+
+.hero-biography {
+  color: var(--text-dark);
+
+  color: color-mix(in srgb, var(--text-dark) 78%, var(--text-muted) 22%);
+}
+
+:root[data-theme="dark"] .hero-biography {
+  color: var(--text-light-muted);
+}
+
+/* =====================================================
+   HERO NEURAL NETWORK
+   ===================================================== */
+
+#hero canvas {
+  opacity: 0.65;
+}
+
+@media (max-width: 639px) {
+  #hero canvas {
+    opacity: 0.45;
+  }
+}
+
+/* =====================================================
+   HERO ID CARD BARCODE
+
+   Replaces 22 separate decorative span elements
+   with one CSS-generated pattern.
+   ===================================================== */
+
+.hero-id-barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(var(--text-light-rgb) / 0.5) 0px 3px,
+    transparent 3px 5px,
+    rgb(var(--text-light-rgb) / 0.5) 5px 6px,
+    transparent 6px 8px,
+    rgb(var(--text-light-rgb) / 0.5) 8px 9px,
+    transparent 9px 12px
+  );
+}
+
+/* =====================================================
+   OPTIMIZED HERO PORTRAIT TRANSITION
+
+   The portrait remains visible immediately.
+
+   Desktop retains a subtle scale animation.
+   Mobile avoids delaying the LCP image.
+   ===================================================== */
+
+.theme-portrait {
+  opacity: 1;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .theme-portrait {
+    animation: portraitReveal 0.35s ease-out both;
+  }
+}
+
+@keyframes portraitReveal {
+  from {
+    transform: scale(1.015);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* =====================================================
+   GRAIN TEXTURE
+   ===================================================== */
+
+#grain {
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 9998;
+
+  opacity: 0.03;
+}
+
+/* =====================================================
+   CUSTOM CURSOR
+   ===================================================== */
+
+[data-cursor-dot],
+[data-cursor-ring] {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  pointer-events: none;
+
+  z-index: 99999;
+
+  will-change: transform;
+}
+
+/* Cursor center */
+
+[data-cursor-dot] {
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.35);
+}
+
+/* Cursor outer ring */
+
+[data-cursor-ring] {
+  width: 34px;
+
+  height: 34px;
+
+  border-radius: 50%;
+
+  border: 1.5px solid var(--accent);
+
+  transition:
+    width 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+    height 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 0.2s ease;
+}
+
+/* Custom cursor on compatible desktop devices */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:has([data-cursor-dot], [data-cursor-ring]) {
+    cursor: none;
+  }
+
+  body:has([data-cursor-dot], [data-cursor-ring])
+    :where(a, button, [role="button"]) {
+    cursor: none;
+  }
+
+  /* Interactive cursor expansion */
+
+  body:has(a:hover, button:hover, .proj-card-editorial:hover)
+    [data-cursor-dot] {
+    width: 14px;
+
+    height: 14px;
+
+    background: var(--accent-burgundy);
+
+    box-shadow: 0 0 14px rgb(var(--plum-rgb) / 0.35);
+  }
+
+  body:has(a:hover, button:hover, .proj-card-editorial:hover)
+    [data-cursor-ring] {
+    width: 50px;
+
+    height: 50px;
+
+    border-color: var(--accent);
+  }
+}
+
+/* Standard cursors over native form controls */
+
+input,
+textarea {
+  cursor: text;
+}
+
+select {
+  cursor: pointer;
+}
+
+/* =====================================================
+   SCROLL PROGRESS INDICATOR
+   ===================================================== */
+
+#scrollProgress {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  height: 3px;
+
+  width: 0%;
+
+  background: var(--accent);
+
+  z-index: 10000;
+
+  pointer-events: none;
+
+  transition: width 0.08s linear;
+}
+
+/* =====================================================
+   NAVBAR THEME-AWARE SCROLL ANIMATION
+
+   Retained for existing component compatibility.
+   ===================================================== */
+
+.editorial-navbar {
+  --nav-opacity: 0.88;
+  --nav-shadow: 0;
+  --nav-border: 0;
+
+  background-color: rgb(var(--bg-light-rgb) / var(--nav-opacity));
+
+  border-bottom-color: rgb(var(--accent-rgb) / var(--nav-border));
+
+  box-shadow: 0 8px 32px rgb(0 0 0 / var(--nav-shadow));
+}
+
+/* =====================================================
+   THEME-AWARE BUTTONS
+   ===================================================== */
+
+.theme-primary-button {
+  background-color: var(--primary-button);
+
+  color: var(--primary-button-ink);
+}
+
+.theme-primary-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.theme-outline-button {
+  border-color: var(--text-dark);
+
+  color: var(--text-dark);
+}
+
+.theme-outline-button:hover {
+  background-color: var(--primary-button);
+
+  border-color: var(--primary-button);
+
+  color: var(--primary-button-ink);
+}
+
+/* =====================================================
+   THEME SWITCHER MENU ANIMATION
+   ===================================================== */
+
+.theme-menu-enter {
+  transform-origin: top right;
+
+  animation: themeMenuEnter 0.18s ease-out both;
+}
+
+@keyframes themeMenuEnter {
+  from {
+    opacity: 0;
+
+    transform: translateY(-6px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================================
+   SHARED ANIMATION KEYFRAMES
+
+   Retained for existing components and
+   Tailwind animation compatibility.
+   ===================================================== */
+
+/* Legacy mascot interaction */
+
+.mascot-card.pop {
+  animation: mascotPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes mascotPop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  35% {
+    transform: translateY(-28px) scale(1.08) rotate(-2deg);
+  }
+
+  65% {
+    transform: translateY(-14px) scale(1.04) rotate(1deg);
+  }
+
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+/* Rotating decorative stamp */
+
+@keyframes rotateStamp {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Floating decorative badge */
+
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Terminal cursor and status indicator */
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Horizontal marquee */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Shimmer animation */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* =====================================================
+   CERTIFICATE DOCUMENT VIEWER
+   ===================================================== */
+
+dialog {
+  overscroll-behavior: contain;
+}
+
+/* Prevent background page scrolling
+   while a native certificate dialog is open. */
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog iframe {
+  display: block;
+
+  max-width: 100%;
+}
+
+/* =====================================================
+   TOUCH DEVICE OPTIMIZATION
+   ===================================================== */
+
+@media (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+
+  [data-cursor-dot],
+  [data-cursor-ring] {
+    display: none !important;
+  }
+
+  .magnetic {
+    will-change: auto;
+  }
+
+  #grain {
+    opacity: 0.018;
+  }
+}
+
+/* =====================================================
+   MOBILE FORM ACCESSIBILITY
+
+   Prevent automatic zoom when focusing
+   text fields on mobile Safari.
+   ===================================================== */
+
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+
+   Preserve content and disable unnecessary
+   decorative movement.
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  .theme-menu-enter,
+  .theme-portrait,
+  .mascot-card.pop,
+  .animate-blink,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  .theme-portrait,
+  .theme-menu-enter {
+    opacity: 1;
+
+    transform: none;
+  }
+
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+
+    transform: none;
+
+    transition: none;
+  }
+
+  #scrollProgress {
+    transition: none;
+  }
+
+  .magnetic {
+    will-change: auto;
+  }
+
+  #grain {
+    opacity: 0.015;
+  }
+
+  [data-cursor-dot],
+  [data-cursor-ring] {
+    display: none !important;
+  }
+}
+
+/* =====================================================
+   END OF PORTFOLIO DESIGN SYSTEM
+   ===================================================== */
+
+  

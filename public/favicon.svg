@@ -1,0 +1,12 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+
+  <rect width="128" height="128" rx="26" fill="#0F1F3D"></rect>
+
+  <rect x="7" y="7" width="114" height="114" rx="21" fill="none" stroke="#C89B3C" stroke-width="2"></rect>
+
+  <text x="64" y="82" font-family="Georgia, serif" font-size="57" font-weight="bold" text-anchor="middle" fill="#C89B3C">ST</text>
+
+  <path d="M39 98H89" stroke="#C89B3C" stroke-width="2"></path>
+
+</svg>

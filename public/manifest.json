@@ -1,0 +1,27 @@
+
+{
+  "id": "/",
+  "name": "Saurabh Tiwari | Developer Portfolio",
+  "short_name": "Saurabh Tiwari",
+  "description": "Personal portfolio of Saurabh Tiwari — AI/ML, LLM Applications, RAG Systems and Full-Stack Development.",
+  "lang": "en-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF7F2",
+  "theme_color": "#602C50",
+  "categories": [
+    "education",
+    "technology",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
