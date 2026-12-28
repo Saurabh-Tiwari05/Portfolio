@@ -6,7 +6,7 @@ import { useLenisInstance } from "@/context/LenisContext";
 
 import { useMagnetic } from "@/components/editorial/useMagnetic";
 import { portfolio } from "@/data/portfolio";
-
+import { VisitorCounter } from "@/components/VisitorCounter";
 import {
   FaGithub,
   FaLinkedin,
@@ -1860,6 +1860,11 @@ export function ContactEditorial() {
               <FaCode size={13} aria-hidden="true" focusable="false" />
               React · TypeScript · Tailwind · GSAP · Vite
             </span>
+          </div>
+          {/* Persistent public visitor counter */}
+
+          <div className="mt-6 flex justify-center">
+            <VisitorCounter />
           </div>
         </footer>
       </div>
