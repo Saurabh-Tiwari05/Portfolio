@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://saurabh-tiwari-sigma.vercel.app/sitemap.xml
+Sitemap: https://saurabhtiwari-techdev.vercel.app/sitemap.xml

@@ -539,7 +539,7 @@ The application is configured for Vercel.
 8. Repeat mobile and desktop Lighthouse checks on the hosted website.
 9. Validate structured data and social previews, then submit the sitemap through Google Search Console.
 
-**Live Portfolio:** [saurabh-tiwari-sigma.vercel.app](https://saurabh-tiwari-sigma.vercel.app)
+**Live Portfolio:** [saurabhtiwari-techdev.vercel.app](https://saurabhtiwari-techdev.vercel.app)
 
 ## Development roadmap
 
