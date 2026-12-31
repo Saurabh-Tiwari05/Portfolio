@@ -1030,7 +1030,7 @@ export const portfolio = {
 
       status: "",
 
-      image: "",
+      image: "/images/projects/zerophish.webp",
 
       tags: [
         "Python",
@@ -1042,7 +1042,8 @@ export const portfolio = {
 
       live: "",
 
-      github: "",
+      github:
+        "https://github.com/Saurabh-Tiwari05/PhishGuard--A-phishing-detection-system",
     },
 
     {
@@ -1064,7 +1065,7 @@ export const portfolio = {
 
       status: "In Development",
 
-      image: "",
+      image: "/images/projects/repomind.webp",
 
       tags: [
         "Python",
@@ -1079,7 +1080,7 @@ export const portfolio = {
 
       live: "",
 
-      github: "",
+      github: "https://github.com/Saurabh-Tiwari05/RepoMind",
     },
 
     {
@@ -1091,7 +1092,7 @@ export const portfolio = {
 
       snippet: "LLM · Interview Intelligence",
 
-      title: "Hire-Ready AI",
+      title: "HireReady",
 
       subtitle: "LLM-Powered Interview Coach",
 
@@ -1101,13 +1102,13 @@ export const portfolio = {
 
       status: "",
 
-      image: "",
+      image: "/images/projects/hireready.webp",
 
       tags: ["Gemini API", "React", "Node.js", "Express.js", "MongoDB", "JWT"],
 
       live: "",
 
-      github: "",
+      github: "https://github.com/Saurabh-Tiwari05/HireReady-AI",
     },
   ],
 
@@ -1129,13 +1130,13 @@ export const portfolio = {
 
       status: "",
 
-      image: "",
+      image: "/images/projects/jeevansetu.webp",
 
       tags: ["Python", "React", "MySQL", "JavaScript", "REST APIs"],
 
       live: "",
 
-      github: "",
+      github: "https://github.com/Saurabh-Tiwari05/JeevanSetu",
     },
 
     {
