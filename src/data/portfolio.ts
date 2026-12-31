@@ -49,7 +49,7 @@ export const portfolio = {
   profileImage: "/images/saurabh/hero-portrait-4.webp",
 
   // Add the actual deployed URL after deployment
-  websiteUrl: "",
+  websiteUrl: "https://saurabhtiwari-techdev.vercel.app/",
 
   // =====================================================
   // ABOUT ME
