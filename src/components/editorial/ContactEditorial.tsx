@@ -77,9 +77,9 @@ const LABEL_CLASS = `
 // CONTACT FORM CONFIGURATION
 // =====================================================
 
-const CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${portfolio.email}`;
+const CONTACT_ENDPOINT = "/api/contact";
 
-const REQUEST_TIMEOUT = 15000;
+const REQUEST_TIMEOUT = 20000;
 
 // =====================================================
 // SOCIAL PROFILES
@@ -615,7 +615,7 @@ export function ContactEditorial() {
 
     try {
       // =============================================
-      // FORMSUBMIT AJAX REQUEST
+      // SERVER-SIDE CONTACT API REQUEST
       // =============================================
 
       const response = await fetch(CONTACT_ENDPOINT, {
@@ -631,20 +631,10 @@ export function ContactEditorial() {
 
         body: JSON.stringify({
           name,
-
           email,
-
           subject,
-
           message,
-
           _honey: "",
-
-          _subject: `Portfolio inquiry: ${subject.replace(/[\r\n]+/g, " ")}`,
-
-          _template: "table",
-
-          source: window.location.origin,
         }),
       });
 
@@ -663,17 +653,6 @@ export function ContactEditorial() {
 
       const successful = data.success === true || data.success === "true";
 
-      const responseMessage = String(data.message ?? "");
-
-      // =============================================
-      // FIRST-TIME EMAIL ACTIVATION
-      // =============================================
-
-      if (/activat|confirm your|confirmation email/i.test(responseMessage)) {
-        throw new Error(
-          `The contact form is awaiting email activation. Please contact me directly at ${portfolio.email}.`,
-        );
-      }
 
       // =============================================
       // CHECK SERVICE RESPONSE
@@ -1505,7 +1484,7 @@ export function ContactEditorial() {
                   text-text-light-muted
                 "
               >
-                Your submitted details are processed by FormSubmit to deliver
+                Your submitted details are processed through EmailJS to deliver
                 your message to my email. Please do not include passwords or
                 sensitive information.
               </p>

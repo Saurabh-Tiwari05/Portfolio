@@ -56,20 +56,20 @@ The architecture combines a static React frontend with a Redis-backed serverless
 
 ## Portfolio features
 
-| Module | Functionality |
-|---|---|
-| Hero | Editorial introduction, animated role decoding, interactive neural background and identity flip card |
-| Projects | Featured project carousel with detailed project information and navigation |
-| Workflow and skills | Interactive engineering process, categorized skill filtering and related technologies |
-| Education | Academic history and educational milestones |
-| Experience | Professional and technical experience presentation |
-| Achievements | Hackathons, competitions and competitive programming records |
-| Certifications | Learning credentials, verification links, credential ID copying and document previews |
-| Engineering archive | Searchable, filterable collection of projects, achievements and credentials |
-| Contact | Validated asynchronous contact form, email copying and social profile links |
-| Global interface | Three persistent themes, responsive navigation, scroll progress, custom cursor and motion-aware interactions |
-| Visitor counter | Persistent public count with rolling 24-hour browser deduplication |
-| Monitoring | Vercel Analytics and Speed Insights integrations for production monitoring |
+| Module              | Functionality                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Hero                | Editorial introduction, animated role decoding, interactive neural background and identity flip card         |
+| Projects            | Featured project carousel with detailed project information and navigation                                   |
+| Workflow and skills | Interactive engineering process, categorized skill filtering and related technologies                        |
+| Education           | Academic history and educational milestones                                                                  |
+| Experience          | Professional and technical experience presentation                                                           |
+| Achievements        | Hackathons, competitions and competitive programming records                                                 |
+| Certifications      | Learning credentials, verification links, credential ID copying and document previews                        |
+| Engineering archive | Searchable, filterable collection of projects, achievements and credentials                                  |
+| Contact             | Validated asynchronous contact form, email copying and social profile links                                  |
+| Global interface    | Three persistent themes, responsive navigation, scroll progress, custom cursor and motion-aware interactions |
+| Visitor counter     | Persistent public count with rolling 24-hour browser deduplication                                           |
+| Monitoring          | Vercel Analytics and Speed Insights integrations for production monitoring                                   |
 
 ### Engineering archive
 
@@ -77,26 +77,26 @@ The dedicated `/archive` route expands the homepage into a searchable collection
 
 ### Application routes
 
-| Route | Purpose |
-|---|---|
-| `/` | Main portfolio and editorial sections |
-| `/archive` | Engineering archive |
-| `/#contact` | Direct navigation to the homepage contact section |
-| `/api/visitors` | Serverless visitor count endpoint |
+| Route                     | Purpose                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------- |
+| `/`                       | Main portfolio and editorial sections                                                             |
+| `/archive`                | Engineering archive                                                                               |
+| `/#contact`               | Direct navigation to the homepage contact section                                                 |
+| `/api/visitors`           | Serverless visitor count endpoint                                                                 |
 | Unmatched frontend routes | Themed client-side not-found interface; direct unknown URLs may return the hosting provider's 404 |
 
 A dedicated services page is reserved for future development and is not part of the current release.
 
 ## Selected projects
 
-| Project | Focus |
-|---|---|
-| **ZeroPhish** | Machine learning and cybersecurity, focused on phishing detection |
-| **RepoMind** | RAG-based codebase intelligence platform — in development |
-| **Hire-Ready AI** | Generative AI and interview preparation |
-| **Jeevan Setu** | Hospital management and appointment/data handling |
-| **Beauty E-Commerce** | Full-stack shopping experience for beauty products |
-| **Plant E-Commerce** | Full-stack shopping experience for plants |
+| Project               | Focus                                                             |
+| --------------------- | ----------------------------------------------------------------- |
+| **ZeroPhish**         | Machine learning and cybersecurity, focused on phishing detection |
+| **RepoMind**          | RAG-based codebase intelligence platform — in development         |
+| **Hire-Ready AI**     | Generative AI and interview preparation                           |
+| **Jeevan Setu**       | Hospital management and appointment/data handling                 |
+| **Beauty E-Commerce** | Full-stack shopping experience for beauty products                |
+| **Plant E-Commerce**  | Full-stack shopping experience for plants                         |
 
 The homepage presents selected work, while the archive contains the broader collection. Project screenshots, source repositories and live demonstrations are published as individual projects become ready for public release. This repository contains the portfolio website, not the complete source code of every listed project.
 
@@ -104,49 +104,49 @@ The homepage presents selected work, while the archive contains the broader coll
 
 The visual identity combines large serif headlines, restrained accent colors, monospaced technical labels, subtle textures and engineering-inspired graphics.
 
-| Theme | Visual direction |
-|---|---|
-| Royal Plum | Warm ivory surfaces, deep plum panels and champagne-gold accents |
-| Obsidian | Dark engineering interface with lavender accents |
-| Botanical Sage | Natural, muted green editorial palette |
+| Theme          | Visual direction                                                 |
+| -------------- | ---------------------------------------------------------------- |
+| Royal Plum     | Warm ivory surfaces, deep plum panels and champagne-gold accents |
+| Obsidian       | Dark engineering interface with lavender accents                 |
+| Botanical Sage | Natural, muted green editorial palette                           |
 
 Royal Plum is the default theme. Theme preferences persist in local storage, and an early initialization script applies the saved theme before the React application renders.
 
 ### Typography
 
-| Typeface | Role |
-|---|---|
-| Playfair Display | Editorial headlines |
+| Typeface          | Role                          |
+| ----------------- | ----------------------------- |
+| Playfair Display  | Editorial headlines           |
 | Plus Jakarta Sans | Interface and body typography |
-| Space Mono | Technical labels and metadata |
-| Sacramento | Decorative script accents |
+| Space Mono        | Technical labels and metadata |
+| Sacramento        | Decorative script accents     |
 
 Theme styling is centralized through CSS custom properties and the theme context. Motion and interactions are designed to complement the content rather than replace it.
 
 ## Technology stack
 
-| Layer | Technology |
-|---|---|
-| UI | React 18 |
-| Language | TypeScript 5 |
-| Build tooling | Vite 6, Rollup |
-| Styling | Tailwind CSS 3, CSS custom properties, PostCSS |
-| Animation | GSAP, ScrollTrigger, Framer Motion |
-| Smooth scrolling | Lenis |
-| Routing | React Router |
-| Graphics | Canvas API, CSS 3D transforms |
-| Icons | React Icons |
-| State management | React hooks and Context API |
-| Serverless backend | Vercel Functions |
-| Database | Upstash Redis |
-| API rate limiting | Upstash Rate Limit |
-| Web analytics | Vercel Web Analytics |
-| Performance monitoring | Vercel Speed Insights |
-| Contact service | FormSubmit AJAX API |
-| Image formats | WebP, JPEG, SVG |
-| Document assets | PDF |
-| Runtime and package manager | Node.js 22.x, npm |
-| Deployment target | Vercel |
+| Layer                       | Technology                                     |
+| --------------------------- | ---------------------------------------------- |
+| UI                          | React 18                                       |
+| Language                    | TypeScript 5                                   |
+| Build tooling               | Vite 6, Rollup                                 |
+| Styling                     | Tailwind CSS 3, CSS custom properties, PostCSS |
+| Animation                   | GSAP, ScrollTrigger, Framer Motion             |
+| Smooth scrolling            | Lenis                                          |
+| Routing                     | React Router                                   |
+| Graphics                    | Canvas API, CSS 3D transforms                  |
+| Icons                       | React Icons                                    |
+| State management            | React hooks and Context API                    |
+| Serverless backend          | Vercel Functions                               |
+| Database                    | Upstash Redis                                  |
+| API rate limiting           | Upstash Rate Limit                             |
+| Web analytics               | Vercel Web Analytics                           |
+| Performance monitoring      | Vercel Speed Insights                          |
+| Contact service             | EmailJS REST API                               |
+| Image formats               | WebP, JPEG, SVG                                |
+| Document assets             | PDF                                            |
+| Runtime and package manager | Node.js 22.x, npm                              |
+| Deployment target           | Vercel                                         |
 
 Three.js and its TypeScript declarations are intentionally retained for future interactive 3D experiences. The current neural background uses Canvas, and the identity card uses CSS 3D transforms.
 
@@ -169,7 +169,7 @@ flowchart TD
     I --> L[Education and achievements]
     I --> M[Certifications and contact]
     M --> N[Contact validation]
-    N --> O[FormSubmit AJAX API]
+    N --> O[Vercel Contact API]
     O --> Q[Recipient inbox]
     M --> V[Visitor counter]
     V --> W[Serverless visitor API]
@@ -306,16 +306,16 @@ Open `http://127.0.0.1:4173` to inspect the production build. Static preview doe
 
 ### Available scripts
 
-| Command | Purpose |
-|---|---|
-| `npm ci` | Install locked dependencies |
-| `npm run dev` | Start the Vite development server |
-| `npm run dev:full` | Start frontend and serverless API locally |
-| `npm run check:api` | Type-check the serverless visitor API |
-| `npm run build` | Run frontend TypeScript checks and generate production assets in `dist/` |
-| `npm run preview` | Serve the built frontend locally |
-| `npm audit` | Inspect installed dependency advisories |
-| `npm audit --omit=dev` | Inspect production dependency advisories |
+| Command                | Purpose                                                                  |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `npm ci`               | Install locked dependencies                                              |
+| `npm run dev`          | Start the Vite development server                                        |
+| `npm run dev:full`     | Start frontend and serverless API locally                                |
+| `npm run check:api`    | Type-check the serverless visitor API                                    |
+| `npm run build`        | Run frontend TypeScript checks and generate production assets in `dist/` |
+| `npm run preview`      | Serve the built frontend locally                                         |
+| `npm audit`            | Inspect installed dependency advisories                                  |
+| `npm audit --omit=dev` | Inspect production dependency advisories                                 |
 
 A dedicated ESLint configuration is not currently installed. TypeScript build checks remain enabled; they do not replace linting or automated tests.
 
@@ -345,22 +345,22 @@ Most portfolio content is maintained in `src/data/portfolio.ts`. The main theme 
 
 Historical Lighthouse results recorded on December 28, 2026, before the final infrastructure integrations:
 
-| Category | Mobile | Desktop |
-|---|---:|---:|
-| Performance | 89 | 100 |
-| Accessibility | 100 | Not separately documented |
-| Best Practices | 100 | Not separately documented |
-| SEO | 100 | Not separately documented |
+| Category       | Mobile |                   Desktop |
+| -------------- | -----: | ------------------------: |
+| Performance    |     89 |                       100 |
+| Accessibility  |    100 | Not separately documented |
+| Best Practices |    100 | Not separately documented |
+| SEO            |    100 | Not separately documented |
 
 The mobile performance score of 89 was reproduced across three consecutive production-preview runs. The initial mobile score was 78, representing an improvement of 11 Lighthouse points. Final release and hosted performance tests remain pending.
 
 ### Asset optimization
 
-| Asset | Final size at baseline |
-|---|---:|
-| Four WebP theme portraits combined | 255.37 KiB |
-| Open Graph JPEG | 111.12 KiB |
-| Original Open Graph PNG (archived) | 1,591.86 KiB |
+| Asset                                   | Final size at baseline |
+| --------------------------------------- | ---------------------: |
+| Four WebP theme portraits combined      |             255.37 KiB |
+| Open Graph JPEG                         |             111.12 KiB |
+| Original Open Graph PNG (archived)      |           1,591.86 KiB |
 | Entire public directory, including PDFs | Approximately 1.85 MiB |
 
 The social sharing image was reduced by approximately 93% in size. The public directory size is not the initial network payload: documents and other assets need not all be requested on the first page load.
@@ -390,7 +390,7 @@ The local audits on December 28, 2026 reported zero vulnerabilities from both `n
 
 ## Contact integration
 
-The contact section submits messages to the FormSubmit AJAX endpoint over HTTPS.
+The contact section submits messages to a secure Vercel API endpoint, which validates requests and delivers emails through EmailJS.
 
 ```mermaid
 flowchart LR
@@ -398,7 +398,7 @@ flowchart LR
     B --> C{Validation passes?}
     C -->|No| D[Accessible validation feedback]
     C -->|Yes| E[HTTPS request]
-    E --> F[FormSubmit]
+    E --> F[EmailJS]
     F --> G[Recipient email]
     F --> H[Submission feedback]
 ```
@@ -407,20 +407,29 @@ The form includes required-field and email-format checks, message length limits,
 
 Recipient activation has been completed locally. Delivery from the production origin must be verified after deployment. An accepted API response does not independently guarantee inbox delivery.
 
-No private API credentials are needed for the FormSubmit frontend integration. The recipient address is public-facing. Do not submit passwords, financial information or other sensitive data through the contact form.
+Email delivery is handled by a secure server-side Vercel
+Function. EmailJS credentials are stored in environment
+variables and are never exposed to the frontend.
+
+The contact API includes server-side validation, honeypot
+spam protection, Redis-backed rate limiting and request
+timeout handling.
+
+Do not submit passwords, financial information or other
+sensitive personal information through the contact form.
 
 ## Production infrastructure
 
 The portfolio is designed for static frontend hosting on Vercel, with serverless functionality for persistent visitor tracking.
 
-| Service | Purpose |
-|---|---|
-| Vercel | Static frontend hosting and serverless functions |
-| Upstash Redis | Persistent visitor counter and rate-limit state |
-| Upstash Rate Limit | API abuse prevention |
-| Vercel Web Analytics | Website traffic and audience insights |
-| Vercel Speed Insights | Real-user performance monitoring |
-| FormSubmit | Contact form email delivery |
+| Service                                                  | Purpose                                          |
+| -------------------------------------------------------- | ------------------------------------------------ |
+| Vercel                                                   | Static frontend hosting and serverless functions |
+| Upstash Redis                                            | Persistent visitor counter and rate-limit state  |
+| Upstash Rate Limit                                       | API abuse prevention                             |
+| Vercel Web Analytics                                     | Website traffic and audience insights            |
+| Vercel Speed Insights                                    | Real-user performance monitoring                 |
+| \| EmailJS \| Server-side contact form email delivery \| |
 
 ### Visitor counter
 
@@ -443,10 +452,10 @@ flowchart LR
 - Network-based API rate limiting using hashed identifiers.
 - Graceful handling of unavailable services without fabricated counts.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/visitors` | Read the current count without incrementing it |
-| POST | `/api/visitors` | Register an eligible browser visit using a JSON `visitorId` |
+| Method | Endpoint        | Purpose                                                     |
+| ------ | --------------- | ----------------------------------------------------------- |
+| GET    | `/api/visitors` | Read the current count without incrementing it              |
+| POST   | `/api/visitors` | Register an eligible browser visit using a JSON `visitorId` |
 
 Example successful response:
 
@@ -471,7 +480,7 @@ Both services require activation in the Vercel project dashboard. Live data coll
 - Browser local storage retains theme preferences and a randomly generated visitor identifier.
 - Redis stores the aggregate count, hashed browser identifiers for deduplication and rate-limiting state.
 - Hashing reduces direct exposure of identifiers but does not guarantee anonymity.
-- Contact submissions are processed through FormSubmit and delivered by email.
+- Contact submissions are validated by the Vercel contact API and delivered through EmailJS.
 - Vercel monitoring services and Google Fonts may process technical information according to their respective policies.
 
 A public-facing privacy notice is part of the release checklist. Verify its implementation and accuracy before launch. Do not treat technical privacy controls as a guarantee of legal compliance.
@@ -514,18 +523,18 @@ Crawler directives and browser origin checks are not authentication or complete 
 
 The application is configured for Vercel.
 
-| Setting | Value |
-|---|---|
-| Framework | Vite |
-| Node.js | 22.x |
-| Build command | `npm run check:api && npm run build` |
-| Output directory | `dist` |
-| Routing | Explicit `/archive` SPA rewrite |
-| Backend | Vercel serverless functions |
-| Database | Upstash Redis |
-| Environment variables | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
-| Analytics | Vercel Web Analytics |
-| Performance monitoring | Vercel Speed Insights |
+| Setting                | Value                                                |
+| ---------------------- | ---------------------------------------------------- |
+| Framework              | Vite                                                 |
+| Node.js                | 22.x                                                 |
+| Build command          | `npm run check:api && npm run build`                 |
+| Output directory       | `dist`                                               |
+| Routing                | Explicit `/archive` SPA rewrite                      |
+| Backend                | Vercel serverless functions                          |
+| Database               | Upstash Redis                                        |
+| Environment variables  | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
+| Analytics              | Vercel Web Analytics                                 |
+| Performance monitoring | Vercel Speed Insights                                |
 
 ### Release procedure
 
@@ -549,7 +558,7 @@ The application is configured for Vercel.
 - [x] Searchable engineering archive and certificate previews
 - [x] Responsive layout and historical local Lighthouse optimization
 - [x] Optimized portrait and social sharing assets
-- [x] Local FormSubmit activation
+	- [x] Local EmailJS integration and email delivery verified
 - [x] Persistent Redis-backed visitor counter and local API verification
 - [x] Rolling 24-hour browser visit deduplication
 - [x] Serverless API rate limiting
@@ -579,14 +588,14 @@ This repository is maintained as a personal portfolio. Public availability of th
 Computer Science Undergraduate — PSIT, Kanpur, India  
 AI/ML Engineering & Full-Stack Development
 
-| Platform | Link |
-|---|---|
-| Email | [saurabh.tiwari.techdev@gmail.com](mailto:saurabh.tiwari.techdev@gmail.com) |
-| GitHub | [Saurabh-Tiwari05](https://github.com/Saurabh-Tiwari05) |
-| LinkedIn | [saurabh-tiwari05](https://www.linkedin.com/in/saurabh-tiwari05/) |
-| LeetCode | [SaurabhTiwari_01](https://leetcode.com/u/SaurabhTiwari_01/) |
-| HackerRank | [saurabhtiwari_01](https://www.hackerrank.com/profile/saurabhtiwari_01) |
-| Resume | [View PDF](public/resume/Saurabh_Tiwari_Resume.pdf) |
+| Platform   | Link                                                                        |
+| ---------- | --------------------------------------------------------------------------- |
+| Email      | [saurabh.tiwari.techdev@gmail.com](mailto:saurabh.tiwari.techdev@gmail.com) |
+| GitHub     | [Saurabh-Tiwari05](https://github.com/Saurabh-Tiwari05)                     |
+| LinkedIn   | [saurabh-tiwari05](https://www.linkedin.com/in/saurabh-tiwari05/)           |
+| LeetCode   | [SaurabhTiwari_01](https://leetcode.com/u/SaurabhTiwari_01/)                |
+| HackerRank | [saurabhtiwari_01](https://www.hackerrank.com/profile/saurabhtiwari_01)     |
+| Resume     | [View PDF](public/resume/Saurabh_Tiwari_Resume.pdf)                         |
 
 ---
 

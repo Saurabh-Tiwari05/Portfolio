@@ -127,7 +127,8 @@ export function PrivacyNotice() {
             </h3>
             <p>
               Information submitted through the contact form
-              is processed by FormSubmit and delivered by email
+              is processed through our server-side contact API and EmailJS
+and delivered to my email inbox
               for communication and responding to inquiries.
             </p>
           </section>
@@ -137,7 +138,7 @@ export function PrivacyNotice() {
               05. Third-Party Services
             </h3>
             <p>
-              This website uses Vercel, Upstash, FormSubmit
+              This website uses Vercel, Upstash, EmailJS
               and Google Fonts. These services may process
               technical information according to their own
               privacy policies.

@@ -23,7 +23,9 @@ All public-facing branding, content, design elements and metadata must consisten
 - React Router
 - React Icons
 - Canvas API
-- FormSubmit
+- EmailJS REST API with server-side authentication
+- Vercel Functions for contact form processing
+- Upstash Redis for contact form rate limiting
 
 This is a Vite application, not a Next.js application.
 
