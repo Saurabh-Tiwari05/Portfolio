@@ -36,7 +36,7 @@
 
   /* Light surface typography */
 
-  --text-dark-rgb: 33 21 34;
+  --text-dark-rgb: 48 32 45;
   --text-muted-rgb: 113 99 110;
 
   /* Accessible panel typography */
@@ -70,54 +70,54 @@
 
 /* =====================================================
    02 — OBSIDIAN
-   DARK ENGINEERING THEME
+   CINEMATIC DARK ENGINEERING THEME
    ===================================================== */
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Light surface aliases for dark mode */
+  /* Primary surfaces */
 
   --bg-light-rgb: 12 13 16;
-  --bg-card-rgb: 30 33 41;
-  --panel-light-rgb: 20 22 28;
+  --bg-card-rgb: 22 24 30;
+  --panel-light-rgb: 12 13 16;
 
   /* Dark surfaces */
 
   --bg-dark-rgb: 16 17 22;
-  --bg-dark-card-rgb: 30 33 41;
-  --panel-dark-rgb: 35 37 46;
+  --bg-dark-card-rgb: 22 24 30;
+  --panel-dark-rgb: 32 34 42;
 
   /* Primary typography */
 
-  --text-dark-rgb: 240 241 245;
-  --text-muted-rgb: 163 168 181;
+  --text-dark-rgb: 237 237 242;
+  --text-muted-rgb: 161 161 176;
 
   /* Accessible panel typography */
 
-  --text-panel-muted-rgb: 187 192 205;
+  --text-panel-muted-rgb: 187 189 202;
 
   /* Secondary typography */
 
-  --text-light-rgb: 240 241 245;
-  --text-light-muted-rgb: 207 210 220;
-  --text-light-dim-rgb: 163 168 181;
+  --text-light-rgb: 237 237 242;
+  --text-light-muted-rgb: 207 208 219;
+  --text-light-dim-rgb: 161 161 176;
 
-  /* Brand accents */
+  /* Signature violet accents */
 
-  --accent-rgb: 180 160 229;
-  --accent-hover-rgb: 199 181 245;
-  --plum-rgb: 180 160 229;
+  --accent-rgb: 180 154 245;
+  --accent-hover-rgb: 201 181 255;
+  --plum-rgb: 180 154 245;
 
   /* Semantic colors */
 
   --accent-ink-rgb: 12 13 16;
 
-  --primary-button-rgb: 180 160 229;
+  --primary-button-rgb: 180 154 245;
   --primary-button-ink-rgb: 12 13 16;
-  --primary-hover-rgb: 199 181 245;
+  --primary-hover-rgb: 201 181 255;
 
-  --accent-text-rgb: 180 160 229;
+  --accent-text-rgb: 180 154 245;
 
   --near-black: #08090b;
 }
@@ -987,4 +987,43 @@ dialog iframe {
    END OF PORTFOLIO DESIGN SYSTEM
    ===================================================== */
 
-  
+/* =====================================================
+   CINEMATIC THEME TRANSITIONS
+   ===================================================== */
+
+html.theme-transitioning::view-transition-old(root),
+html.theme-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-transitioning::view-transition-group(root) {
+  animation: none;
+}
+
+html.theme-transitioning::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-transitioning::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Prevent individual color transitions from
+   competing with the cinematic reveal. */
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+/* Accessibility: reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+  html::view-transition-old(root),
+  html::view-transition-new(root),
+  html::view-transition-group(root) {
+    animation: none !important;
+  }
+}

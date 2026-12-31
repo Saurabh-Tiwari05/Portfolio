@@ -84,10 +84,13 @@ export function ThemeSwitcher() {
               key={key}
               type="button"
               aria-pressed={theme === key}
-              onClick={() => {
-                setTheme(key);
-                setOpen(false);
-                buttonRef.current?.focus();
+              onClick={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+
+                setTheme(key, {
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2,
+                });
               }}
               className={`flex w-full items-center gap-3
                 rounded-xl px-3 py-3 text-left
