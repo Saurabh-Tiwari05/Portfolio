@@ -1,18 +1,9 @@
-
 import { useEffect, useState } from "react";
 import { FaGlobe } from "react-icons/fa";
-
-// =====================================================
-// CONFIGURATION
-// =====================================================
 
 const STORAGE_KEY = "portfolio-visitor-id";
 
 let pendingRequest: Promise<number> | null = null;
-
-// =====================================================
-// PERSISTENT BROWSER IDENTIFIER
-// =====================================================
 
 function getVisitorId(): string | null {
   try {
@@ -37,10 +28,6 @@ function getVisitorId(): string | null {
   }
 }
 
-// =====================================================
-// VISITOR API
-// =====================================================
-
 function fetchVisitorCount(): Promise<number> {
   if (pendingRequest) {
     return pendingRequest;
@@ -52,13 +39,9 @@ function fetchVisitorCount(): Promise<number> {
     const response = await fetch("/api/visitors", {
       method: visitorId ? "POST" : "GET",
 
-      headers: visitorId
-        ? { "Content-Type": "application/json" }
-        : undefined,
+      headers: visitorId ? { "Content-Type": "application/json" } : undefined,
 
-      body: visitorId
-        ? JSON.stringify({ visitorId })
-        : undefined,
+      body: visitorId ? JSON.stringify({ visitorId }) : undefined,
 
       cache: "no-store",
 
@@ -71,10 +54,7 @@ function fetchVisitorCount(): Promise<number> {
 
     const data = await response.json();
 
-    if (
-      !Number.isSafeInteger(data.count) ||
-      data.count < 0
-    ) {
+    if (!Number.isSafeInteger(data.count) || data.count < 0) {
       throw new Error("Invalid visitor count");
     }
 
@@ -86,13 +66,8 @@ function fetchVisitorCount(): Promise<number> {
   return pendingRequest;
 }
 
-// =====================================================
-// VISITOR COUNTER COMPONENT
-// =====================================================
-
 export function VisitorCounter() {
   const [count, setCount] = useState<number | null>(null);
-
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -105,7 +80,7 @@ export function VisitorCounter() {
         }
       })
       .catch(() => {
-        // Fail gracefully without interrupting the website.
+        // Keep the portfolio functional if the API fails.
       })
       .finally(() => {
         if (mounted) {
@@ -119,99 +94,96 @@ export function VisitorCounter() {
   }, []);
 
   const formattedCount =
-    count === null
-      ? "\u2014"
-      : count.toString().padStart(6, "0");
-
-  const statusLabel = isLoading
-    ? "Loading portfolio visits"
-    : count === null
-      ? "Visitor count temporarily unavailable"
-      : `${count.toLocaleString("en-IN")} portfolio visits`;
+    count === null ? "\u2014" : count.toString().padStart(6, "0");
 
   return (
     <div
       role="status"
-      aria-label={statusLabel}
       aria-busy={isLoading}
       title="Estimated browser visits, counted once per 24-hour period"
       className="
-        inline-flex max-w-full
-        flex-wrap items-center gap-2.5
-        sm:gap-3
+        group inline-flex max-w-full
+        items-center gap-3
+
+        rounded-xl
+        border border-text-dark/20
+        bg-bg-card/60
+
+        px-4 py-3
+        sm:px-5
+
+        transition-all duration-300 ease-out
+
+        hover:border-accent-burgundy
+        hover:bg-bg-card
+        hover:shadow-md
+
+        motion-reduce:transition-none
       "
     >
-      {/* Visitor icon */}
+      {/* Globe icon */}
 
       <span
         aria-hidden="true"
         className="
-          grid h-9 w-9 shrink-0
+          grid h-10 w-10 shrink-0
           place-items-center
+
           rounded-full
-          border border-accent/20
-          bg-accent/10
-          text-accent
+          border border-accent-burgundy/20
+          bg-accent-burgundy/10
+
+          text-accent-burgundy
+
+          transition-transform duration-300
+          motion-safe:group-hover:scale-110
+          motion-reduce:transition-none
         "
       >
-        <FaGlobe size={15} />
+        <FaGlobe size={18} />
       </span>
 
-      {/* Actual visitor count */}
+      {/* Counter information */}
 
-      <span
-        aria-hidden="true"
-        className="
-          min-w-[6ch]
-          font-mono
-          text-base sm:text-lg
-          font-bold
-          tabular-nums
-          tracking-wider
-          text-accent
-        "
-      >
-        {formattedCount}
-      </span>
-
-      {/* Decorative divider */}
-
-      <span
-        aria-hidden="true"
-        className="
-          h-5 w-px
-          bg-accent/25
-        "
-      />
-
-      {/* Counter label */}
-
-      <span
-        aria-hidden="true"
-        className="
-          font-mono
-          text-[0.60rem]
-          sm:text-[0.65rem]
-          font-medium
-          tracking-[0.12em]
-          text-text-light-muted
-        "
-      >
-        PORTFOLIO VISITS
-      </span>
-
-      {/* Successful connection indicator */}
-
-      {count !== null && (
+      <div className="flex min-w-0 flex-col gap-1">
         <span
-          aria-hidden="true"
           className="
-            h-1.5 w-1.5 shrink-0
-            rounded-full
-            bg-emerald-500
+            font-mono
+            text-[0.60rem] sm:text-[0.68rem]
+            font-bold
+            tracking-[0.12em]
+
+            text-text-dark
           "
-        />
-      )}
+        >
+          TOTAL PORTFOLIO VISITS
+        </span>
+
+        <span
+          className="
+            font-mono
+            text-xl sm:text-2xl
+            font-bold
+            tabular-nums
+            tracking-wider
+
+            text-text-dark
+          "
+        >
+          {formattedCount}
+        </span>
+
+        {count === null && (
+          <span
+            className="
+              font-mono text-[0.60rem]
+              text-text-muted
+            "
+          >
+            {isLoading ? "Loading visits..." : "Temporarily unavailable"}
+          </span>
+        )}
+      </div>
     </div>
   );
 }
