@@ -8,7 +8,7 @@ import { FlipCard } from "@/components/editorial/FlipCard";
 import { NeuralBackground } from "@/components/editorial/NeuralBackground";
 
 import { useTheme } from "@/context/ThemeContext";
-
+import { VisitorCounter } from "@/components/VisitorCounter";
 // =====================================================
 // HERO CONFIGURATION
 // =====================================================
@@ -1199,7 +1199,11 @@ export function HeroEditorial() {
             {/* =====================================
                 SOCIAL PROFILES
                 ===================================== */}
+            {/* Public visitor counter */}
 
+            <div className="mt-4 sm:mt-5">
+              <VisitorCounter />
+            </div>
             <div
               className="
                 mt-5 sm:mt-7
@@ -1512,7 +1516,6 @@ export function HeroEditorial() {
     shrink-0
   "
                           />
-                        
 
                           <span
                             className="

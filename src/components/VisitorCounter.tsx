@@ -1,11 +1,18 @@
+
 import { useEffect, useState } from "react";
 import { FaGlobe } from "react-icons/fa";
+
+// =====================================================
+// CONFIGURATION
+// =====================================================
 
 const STORAGE_KEY = "portfolio-visitor-id";
 
 let pendingRequest: Promise<number> | null = null;
 
-// Generate and preserve an anonymous browser identifier.
+// =====================================================
+// PERSISTENT BROWSER IDENTIFIER
+// =====================================================
 
 function getVisitorId(): string | null {
   try {
@@ -30,7 +37,9 @@ function getVisitorId(): string | null {
   }
 }
 
-// Share requests to prevent duplicate React StrictMode calls.
+// =====================================================
+// VISITOR API
+// =====================================================
 
 function fetchVisitorCount(): Promise<number> {
   if (pendingRequest) {
@@ -43,9 +52,13 @@ function fetchVisitorCount(): Promise<number> {
     const response = await fetch("/api/visitors", {
       method: visitorId ? "POST" : "GET",
 
-      headers: visitorId ? { "Content-Type": "application/json" } : undefined,
+      headers: visitorId
+        ? { "Content-Type": "application/json" }
+        : undefined,
 
-      body: visitorId ? JSON.stringify({ visitorId }) : undefined,
+      body: visitorId
+        ? JSON.stringify({ visitorId })
+        : undefined,
 
       cache: "no-store",
 
@@ -58,7 +71,10 @@ function fetchVisitorCount(): Promise<number> {
 
     const data = await response.json();
 
-    if (!Number.isSafeInteger(data.count) || data.count < 0) {
+    if (
+      !Number.isSafeInteger(data.count) ||
+      data.count < 0
+    ) {
       throw new Error("Invalid visitor count");
     }
 
@@ -71,11 +87,13 @@ function fetchVisitorCount(): Promise<number> {
 }
 
 // =====================================================
-// VISITOR COUNTER
+// VISITOR COUNTER COMPONENT
 // =====================================================
 
 export function VisitorCounter() {
   const [count, setCount] = useState<number | null>(null);
+
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
@@ -87,7 +105,12 @@ export function VisitorCounter() {
         }
       })
       .catch(() => {
-        // Do not interrupt the website if Redis is unavailable.
+        // Fail gracefully without interrupting the website.
+      })
+      .finally(() => {
+        if (mounted) {
+          setIsLoading(false);
+        }
       });
 
     return () => {
@@ -95,50 +118,100 @@ export function VisitorCounter() {
     };
   }, []);
 
+  const formattedCount =
+    count === null
+      ? "\u2014"
+      : count.toString().padStart(6, "0");
+
+  const statusLabel = isLoading
+    ? "Loading portfolio visits"
+    : count === null
+      ? "Visitor count temporarily unavailable"
+      : `${count.toLocaleString("en-IN")} portfolio visits`;
+
   return (
     <div
       role="status"
-      aria-label={
-        count === null
-          ? "Visitor count unavailable"
-          : `${count} portfolio visits`
-      }
+      aria-label={statusLabel}
+      aria-busy={isLoading}
+      title="Estimated browser visits, counted once per 24-hour period"
       className="
-        inline-flex items-center gap-3
-
-        rounded-xl
-        border border-accent/20
-
-        bg-text-light/[0.03]
-
-        px-4 py-3
-
-        text-text-light
+        inline-flex max-w-full
+        flex-wrap items-center gap-2.5
+        sm:gap-3
       "
     >
-      <FaGlobe size={20} className="shrink-0 text-accent" aria-hidden="true" />
+      {/* Visitor icon */}
 
-      <div>
-        <p
-          className="
-            font-mono text-[0.60rem]
-            tracking-[0.14em]
-            text-text-light-muted
-          "
-        >
-          PORTFOLIO VISITS
-        </p>
+      <span
+        aria-hidden="true"
+        className="
+          grid h-9 w-9 shrink-0
+          place-items-center
+          rounded-full
+          border border-accent/20
+          bg-accent/10
+          text-accent
+        "
+      >
+        <FaGlobe size={15} />
+      </span>
 
-        <p
+      {/* Actual visitor count */}
+
+      <span
+        aria-hidden="true"
+        className="
+          min-w-[6ch]
+          font-mono
+          text-base sm:text-lg
+          font-bold
+          tabular-nums
+          tracking-wider
+          text-accent
+        "
+      >
+        {formattedCount}
+      </span>
+
+      {/* Decorative divider */}
+
+      <span
+        aria-hidden="true"
+        className="
+          h-5 w-px
+          bg-accent/25
+        "
+      />
+
+      {/* Counter label */}
+
+      <span
+        aria-hidden="true"
+        className="
+          font-mono
+          text-[0.60rem]
+          sm:text-[0.65rem]
+          font-medium
+          tracking-[0.12em]
+          text-text-light-muted
+        "
+      >
+        PORTFOLIO VISITS
+      </span>
+
+      {/* Successful connection indicator */}
+
+      {count !== null && (
+        <span
+          aria-hidden="true"
           className="
-            mt-1 font-mono text-lg
-            font-bold tabular-nums
-            tracking-wider text-accent
+            h-1.5 w-1.5 shrink-0
+            rounded-full
+            bg-emerald-500
           "
-        >
-          {count === null ? "—" : count.toLocaleString("en-IN")}
-        </p>
-      </div>
+        />
+      )}
     </div>
   );
 }

@@ -6,7 +6,6 @@ import { useLenisInstance } from "@/context/LenisContext";
 
 import { useMagnetic } from "@/components/editorial/useMagnetic";
 import { portfolio } from "@/data/portfolio";
-import { VisitorCounter } from "@/components/VisitorCounter";
 import {
   FaGithub,
   FaLinkedin,
@@ -1863,8 +1862,7 @@ export function ContactEditorial() {
           </div>
           {/* Persistent public visitor counter */}
 
-          <div className="mt-6 flex flex-col items-center gap-2">
-            <VisitorCounter />
+          <div className="mt-6 flex justify-center">
             <PrivacyNotice />
           </div>
         </footer>
