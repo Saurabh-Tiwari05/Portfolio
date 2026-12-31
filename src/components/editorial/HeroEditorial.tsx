@@ -6,7 +6,14 @@ import { portfolio } from "@/data/portfolio";
 import { useMagnetic } from "@/components/editorial/useMagnetic";
 import { FlipCard } from "@/components/editorial/FlipCard";
 import { NeuralBackground } from "@/components/editorial/NeuralBackground";
+import {
+  SiGithub,
+  SiLeetcode,
+  SiHackerrank,
+  SiInstagram,
+} from "react-icons/si";
 
+import { FaLinkedin } from "react-icons/fa";
 import { useTheme } from "@/context/ThemeContext";
 import { VisitorCounter } from "@/components/VisitorCounter";
 // =====================================================
@@ -1197,78 +1204,139 @@ export function HeroEditorial() {
             </div>
 
             {/* =====================================
-                SOCIAL PROFILES
+                PUBLIC VISITOR COUNTER
                 ===================================== */}
-            {/* Public visitor counter */}
 
-            <div className="mt-4 sm:mt-5">
+            <div className="mt-5 sm:mt-6">
               <VisitorCounter />
             </div>
-            <div
-              className="
-                mt-5 sm:mt-7
 
-                flex flex-wrap items-center
+            {/* =====================================
+                BEYOND THE PORTFOLIO
+                ===================================== */}
 
-                gap-x-4 gap-y-2
+            <div className="mt-6 sm:mt-8">
+              <p
+                className="
+                  mb-3 font-mono
+                  text-[0.65rem] sm:text-[0.72rem]
+                  font-bold tracking-[0.18em]
+                  text-text-muted
+                "
+              >
+                BEYOND THE PORTFOLIO
+              </p>
 
-                sm:gap-x-5 sm:gap-y-3
-              "
-            >
-              {portfolio.social.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`
-                    group inline-flex
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                {portfolio.social.map((social) => {
+                  const brands = {
+                    github: {
+                      Icon: SiGithub,
+                      color: "currentColor",
+                    },
+                    linkedin: {
+                      Icon: FaLinkedin,
+                      color: "#0A66C2",
+                    },
+                    leetcode: {
+                      Icon: SiLeetcode,
+                      color: "#FFA116",
+                    },
+                    hackerrank: {
+                      Icon: SiHackerrank,
+                      color: "#00B85C",
+                    },
+                    instagram: {
+                      Icon: SiInstagram,
+                      color: "#E4405F",
+                    },
+                  };
 
-                    items-center gap-1
+                  const brand =
+                    brands[social.name.toLowerCase() as keyof typeof brands];
 
-                    min-h-[24px]
+                  const Icon = brand?.Icon;
 
-                    rounded-sm
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${social.name} profile`}
+                      className="
+                        group relative
+                        inline-flex min-h-[44px]
+                        items-center justify-center gap-2
 
-                    font-mono
+                        rounded-full
+                        border border-text-dark/20
+                        bg-bg-card/60
 
-                    text-[0.68rem]
-                    sm:text-[0.72rem]
+                        px-3.5 py-2.5
+                        sm:px-4
 
-                    font-bold
+                        font-mono
+                        text-[0.68rem] sm:text-xs
+                        font-bold tracking-wide
 
-                    tracking-wide
+                        text-text-dark
 
-                    text-text-muted
+                        transition-all duration-300 ease-out
 
-                    hover:text-accent-burgundy
+                        hover:border-accent-burgundy
+                        hover:bg-bg-card
+                        hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)]
 
-                    transition-colors
+                        motion-safe:hover:-translate-y-1
+                        motion-safe:active:scale-95
 
-                    motion-reduce:transition-none
+                        motion-reduce:transition-none
 
-                    ${focusClass}
-                  `}
-                >
-                  {social.name}
+                        focus-visible:outline
+                        focus-visible:outline-2
+                        focus-visible:outline-offset-4
+                        focus-visible:outline-accent-text
+                      "
+                    >
+                      {Icon && (
+                        <Icon
+                          size={17}
+                          style={{ color: brand.color }}
+                          aria-hidden="true"
+                          className="
+                            shrink-0
 
-                  <span
-                    aria-hidden="true"
-                    className="
-                      text-accent-text
+                            transition-transform duration-300
 
-                      transition-transform
+                            motion-safe:group-hover:scale-110
+                            motion-reduce:transition-none
+                          "
+                        />
+                      )}
 
-                      group-hover:translate-x-0.5
-                      group-hover:-translate-y-0.5
+                      <span>{social.name}</span>
 
-                      motion-reduce:transform-none
-                    "
-                  >
-                    ↗
-                  </span>
-                </a>
-              ))}
+                      <span
+                        aria-hidden="true"
+                        className="
+                          inline-block
+                          text-accent-burgundy
+
+                          transition-transform duration-300
+
+                          motion-safe:group-hover:translate-x-0.5
+                          motion-safe:group-hover:-translate-y-0.5
+
+                          motion-reduce:transition-none
+                        "
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
